@@ -51,7 +51,31 @@ Next command basically just does the alignment with the long Illumina reads we h
 ```
 bwa mem <db_prefix> <Illumina_read_1 Illumina_read_2 ... Illumnia_read_n> > <output.sam>
 ```
-SAMTOOLS then was used in order to convert the output.sam file to output.bam file.
 
+**Step4:**
+**Correction of the assembly using PILON**
+Before using PILON to correct our assembly we need SAMTOOLS in order to sort the output.sam.
+Note: The sorting command takes only a few seconds so it was executed locally and was not written in a script.
+
+```
+module load samtools/1.9
+samtools sort -o output.sam output_sorted.bam
+```
+
+Then, the ouput_sorted.bam file was used to correct the initial genome assembly that was previously generated from CANU.
+
+Loaded modules:
+```
+module load bioinfo-tools
+module load pilon
+```
+
+Command:
+
+```
+pilon --genome <genome_for_correction> --frags output_sorted.bam
+```
+--genome <genome_for_correction>:  The input genome we are trying to improve.
+--frags output_sorted.bam:  For paired-end sequencing of DNA fragments
 
  
