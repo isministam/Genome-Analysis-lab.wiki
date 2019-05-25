@@ -96,7 +96,7 @@ Command:
 prokka <corrected_genome.fa>
 ```
 **Step 7:**\
-**Trimming RNA reads using TRIMMOMATIC**
+**Trimming RNA reads using TRIMMOMATIC**\
 RNA reads for the BHI were already trimmed but some RNA reads for the Human Serum were left untrimmed. 
 The aim of trimming is to remove adapters.
 
@@ -111,10 +111,10 @@ trimmomatic PE read1.fastq.gz read2.fastq.gz \
 paired_read1.fastq.gz unpaired_read1.fastq.gz paired_read2.fastq.gz unpaired_read2.fastq.gz \
 ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 ```
-ILLUMINACLIP: Cut adapter and other illumina-specific sequences from the read.
-LEADING: Cut bases off the start of a read, if below a threshold quality
-TRAILING: Cut bases off the end of a read, if below a threshold quality
-SLIDINGWINDOW: Perform a sliding window trimming, cutting once the average quality within the window falls below a threshold.
-MINLEN: Drop the read if it is below a specified length
+ILLUMINACLIP: Cut adapter and other illumina-specific sequences from the read.\
+LEADING: Cut bases off the start of a read, if below a threshold quality.\
+TRAILING: Cut bases off the end of a read, if below a threshold quality.\
+SLIDINGWINDOW: Perform a sliding window trimming, cutting once the average quality within the window falls below a threshold.\
+MINLEN: Drop the read if it is below a specified length.\
 
 Trimmomatic performs the different filtering steps in the same order as specified on the command line.
