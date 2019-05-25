@@ -149,3 +149,38 @@ bwa mem -M prefix RNA_reads_1 RNA_reads_2 | samtools sort -o output.bam
 -M: Marks shorter split hits as secondary\
 Here samtools was also used to sort the output for the next step.
 
+**Step 10:**\
+**Count the number of reads that map against each gene using HTSEQ**\
+In that step we use the .gff file generated in step 6 after we remove the FASTA sequence that contains. 
+Loades modules:
+```
+module load bioinfo-tools
+module load htseq
+``` 
+Commands:
+```
+htseq-count -f bam -t CDS -i ID -r pos output.bam Prokka_annotation.gff > output_file.count
+```
+-f bam: Format of the input data.\
+-t CDS: Feature type (3rd column in GFF file) to be used.\
+-i ID: GFF attribute to be used as a feature ID\
+-r pos: Indicates how the input data has been sorted.
+
+**Step 10:**\
+**Differential Expression using DESeq2**\
+In this step, we plot our count files generated in the previous step in order to see which genes are highly expressed in Serum and not in BH. The script was written in are using RStudio. Below there is a part of it, but the whole script can be found in the folder "Differential_expression",
+```
+ddsHTSeq<- ddsHTSeq[-(1:1436), , drop = FALSE]
+keep <- rowSums(counts(ddsHTSeq)) >= 10
+ddsHTSeq <- ddsHTSeq[keep,]
+ddsHTSeq
+
+dds <- DESeq(ddsHTSeq)
+res <- results(dds)
+mat =assay(rld)[ head(order(-res$log2FoldChange), 25),] 
+mat = mat - rowMeans(mat) 
+pheatmap(mat)
+```
+**Individual step:**\
+**Synteny comparison of the genome to a close one.**\
+This is a separate step.
