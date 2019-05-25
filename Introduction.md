@@ -1,7 +1,7 @@
 # **Genome Analysis lab**
-## Spring Semester 2019
-### Ismini-Christina Stamatelou
-***
+# **Spring Semester 2019**
+# **Ismini-Christina Stamatelou**
+
 
 
 Paper I: RNA-seq and Tn-seq reveal fitness
