@@ -6,7 +6,4 @@ All the subreads from PacBio were assembled using CANU in order to form the comp
 
 The script command looks like this:
 
-`canu \
--p Enterococci -d Canu_Assembly_Output_Pacbio \
-genomeSize=2.8m \
--pacbio-raw /proj/g2019003/nobackup/private/1_Zhang_2017/genomics_data/PacBio/*.subreads.fastq.gz `
+`canu -p Enterococci -d <Output_folder> genomeSize=2.8m -pacbio-raw <path_to_subreads>/*.subreads.fastq.gz `
