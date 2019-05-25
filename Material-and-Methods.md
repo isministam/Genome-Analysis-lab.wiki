@@ -168,7 +168,7 @@ htseq-count -f bam -t CDS -i ID -r pos output.bam Prokka_annotation.gff > output
 
 ### **Step 10:**
 **Differential Expression using DESeq2**\
-In this step, we plot our count files generated in the previous step in order to see which genes are highly expressed in Serum and not in BH. The script was written in are using RStudio. Below there is a part of it, but the whole script can be found in the folder "Differential_expression",
+In this step, we plot our count files generated in the previous step in order to see which genes are highly expressed in Serum and not in BH. The script was written in R using RStudio. Below there is a part of it, but the whole script can be found in the folder "Differential_expression",
 ```
 ddsHTSeq<- ddsHTSeq[-(1:1436), , drop = FALSE]
 keep <- rowSums(counts(ddsHTSeq)) >= 10
