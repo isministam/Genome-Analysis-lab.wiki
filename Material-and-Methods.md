@@ -20,4 +20,38 @@ canu -p Enterococci -d <Output_folder> genomeSize=2.8m -pacbio-raw <path_to_subr
 
 **Step2:**\
 **Evaluation of the assembled genome using QUAST**\
+
+Loaded modules:
+```
+module load bioinfo-tools
+module load quast
+```
+Command:
+```
+quast.py <genome_for _evaluation> -R <reference_genome>
+```
+The reference genome was downloaded from NCBI.
+
+**Step3:**\
+**Alignment with Illumina reads using BWA**\
+
+Loaded modules:
+```
+module load bioinfo-tools
+module load bwa
+module samtools/1.9
+```
+Commands:
+
+For all the algorithms, BWA first needs to construct the FM-index for the reference genome (the index command).
+```
+bwa index -p <db_prefix> <reference_genome>
+```
+Next command basically just does the alignment with the long Illumina reads we have. The output is directed to a .sam file.
+```
+bwa mem <db_prefix> <Illumina_read_1 Illumina_read_2 ... Illumnia_read_n> > <output.sam>
+```
+SAMTOOLS then was used in order to convert the output.sam file to output.bam file.
+
+
  
