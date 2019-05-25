@@ -3,7 +3,7 @@
 All the subreads from PacBio were assembled using CANU in order to form the complete genome. By default, Canu will correct the reads, then trim the reads, then assemble the reads to unitigs. Canu needs to know the approximate genome size (so it can determine coverage in the input reads) and the technology used to generate the reads.
 
 Loaded modules:
-```module load bioinfo-tools\
+```module load bioinfo-tools
 module load canu```
 
 Command:
