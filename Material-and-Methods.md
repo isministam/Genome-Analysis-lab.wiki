@@ -118,3 +118,34 @@ SLIDINGWINDOW: Perform a sliding window trimming, cutting once the average quali
 MINLEN: Drop the read if it is below a specified length.\
 
 Trimmomatic performs the different filtering steps in the same order as specified on the command line.
+
+**Evaluation before and after trimming using FASTQC**\
+Before trimming our data it's important to know if we have to trim in order to not perform unnecessary steps. In our case, we knew that some of our data were untrimmed. So we did an evaluation of the data before and after they were trimmed.\
+Loaded modules:
+```
+module load bioinfo-tools
+module load FastQC
+```
+Command:
+```
+fastqc <file_for_evaluation> -o <path_to_output_directory>
+```
+**Step 9:**\
+**Map BH and Serum reads against the genome using BWA**\
+In that step, BWA was used in order to align(map) the RNA reads against our genome.
+
+Loaded modules:
+```
+module load bioinfo-tools
+module load bwa
+module samtools/1.9
+```
+
+Example commands:
+```
+bwa index -p prefix genome_pilon.fasta
+bwa mem -M prefix RNA_reads_1 RNA_reads_2 | samtools sort -o output.bam
+```  
+-M: Marks shorter split hits as secondary\
+Here samtools was also used to sort the output for the next step.
+
