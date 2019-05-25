@@ -84,4 +84,15 @@ This step is basically the same as step2 but here we want to evaluate the correc
 
 **Step 6:**
 **Annotation using PROKKA**\
+Whole genome annotation is the process of identifying features of interest in a set of genomic DNA sequences, and labelling them with useful information. Prokka is a software tool to annotate bacterial, archaeal and viral genomes quickly and produce standards-compliant output files.
+
+Loaded modules:
+```
+module load bioinfo-tools
+module load prokka
+```
+Command:
+```
+prokka <corrected_genome.fa>
+```
 
