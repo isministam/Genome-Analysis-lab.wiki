@@ -33,7 +33,7 @@ quast.py <genome_for _evaluation> -R <reference_genome>
 The reference genome was downloaded from NCBI.
 
 **Step3:**\
-**Alignment with Illumina reads using BWA**\
+**Alignment with Illumina reads using BWA**
 
 Loaded modules:
 ```
@@ -52,8 +52,8 @@ Next command basically just does the alignment with the long Illumina reads we h
 bwa mem <db_prefix> <Illumina_read_1 Illumina_read_2 ... Illumnia_read_n> > <output.sam>
 ```
 
-**Step4:**
-**Correction of the assembly using PILON**
+**Step4:**\
+**Correction of the assembly using PILON**\
 Before using PILON to correct our assembly we need SAMTOOLS in order to sort the output.sam.
 Note: The sorting command takes only a few seconds so it was executed locally and was not written in a script.
 
