@@ -78,11 +78,11 @@ pilon --genome <genome_for_correction> --frags output_sorted.bam
 --genome <genome_for_correction>:  The input genome we are trying to improve.\
 --frags output_sorted.bam:  For paired-end sequencing of DNA fragments
 
-**Step 5:**
+**Step 5:**\
 **Evaluation of the corrected genome using QUAST**\
 This step is basically the same as step2 but here we want to evaluate the corrected genome to see if it's improved after steps 3 and 4 are done. For the command, we can use the same as step2.
 
-**Step 6:**
+**Step 6:**\
 **Annotation using PROKKA**\
 Whole genome annotation is the process of identifying features of interest in a set of genomic DNA sequences, and labelling them with useful information. Prokka is a software tool to annotate bacterial, archaeal and viral genomes quickly and produce standards-compliant output files.
 
@@ -95,4 +95,26 @@ Command:
 ```
 prokka <corrected_genome.fa>
 ```
+**Step 7:**\
+**Trimming RNA reads using TRIMMOMATIC**
+RNA reads for the BHI were already trimmed but some RNA reads for the Human Serum were left untrimmed. 
+The aim of trimming is to remove adapters.
 
+Loaded modules:
+```
+module load bioinfo-tools
+module load trimmomatic
+```
+Command:
+```
+trimmomatic PE read1.fastq.gz read2.fastq.gz \
+paired_read1.fastq.gz unpaired_read1.fastq.gz paired_read2.fastq.gz unpaired_read2.fastq.gz \
+ILLUMINACLIP:TruSeq3-PE.fa:2:30:10 LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+```
+ILLUMINACLIP: Cut adapter and other illumina-specific sequences from the read.
+LEADING: Cut bases off the start of a read, if below a threshold quality
+TRAILING: Cut bases off the end of a read, if below a threshold quality
+SLIDINGWINDOW: Perform a sliding window trimming, cutting once the average quality within the window falls below a threshold.
+MINLEN: Drop the read if it is below a specified length
+
+Trimmomatic performs the different filtering steps in the same order as specified on the command line.
