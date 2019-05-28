@@ -1,1 +1,1 @@
-Welcome to the Genome-Analysis-lab wiki!
+Hello! This is my projects wiki. It is divided into two sections. The "Introduction" part has a small introduction to the paper. The "Material, Methods and Conclusion" part is basically the whole analysis. 
