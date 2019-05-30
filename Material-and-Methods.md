@@ -197,6 +197,11 @@ pheatmap(mat)
 
 ### **Individual step:**
 **Synteny comparison of the genome to a close one.**\
-This is a separate step.
+All strains in clade A-1 are rarely found in healthy individuals
+but they colonize the gut of hospitalized patients.
+The genome of E.faecium E1162 was used for comparison.
+The whole genome was downloaded from NCBI.
+The two genomes were then aligned using BLASTN.
+The aligned sequence was plotted with two different tools.
 
 ![Synteny1](https://user-images.githubusercontent.com/22873995/58503358-c8729a80-8188-11e9-929a-1c0a34f19b8b.PNG)
