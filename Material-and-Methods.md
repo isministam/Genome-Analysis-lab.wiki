@@ -175,8 +175,9 @@ bwa mem -M prefix RNA_reads_1 RNA_reads_2 | samtools sort -o output.bam
 Here samtools was also used to sort the output for the next step.
 
 ## **Step 9:**
-**Count the number of reads that map against each gene using HTSEQ**\
+**Count the number of reads that map against each gene using HTSEQ**
 > HTSeq is a Python package that provides infrastructure to process data from high-throughput sequencing assays.
+
 In this step, we use the .gbk file generated in step 6. 
 Originally, the .gff file has to be used. When I tried to use my .gff file I got several errors probably because the genes couldn't be matched with their names. So instead, I converted the .gbk file into a .gtf file (in order to be accepted by HTSEQ) with a script I found online. The script is also uploaded in the Count folder.
 
@@ -216,11 +217,14 @@ In order to get more accurate results I did the following 3 steps:
 * The data were sorted in order to plot the most differentially expressed genes.
 
 ## **Individual step:**
-**Synteny comparison of the genome to a close one.**\
+**Synteny comparison of the genome to a close one.**
 > Synteny describes the distribution pattern of genes on a chromosome. This pattern of gene locations can be conserved such that genes positioned near each other on the genome in one species are likely to be found close to each other on a single chromosome in evolutionarily related species
 
 All strains in clade A-1 are rarely found in healthy individuals but they colonize the gut of hospitalized patients.
+
 ![Synteny1](https://user-images.githubusercontent.com/22873995/58503358-c8729a80-8188-11e9-929a-1c0a34f19b8b.PNG)
+
 I used the genome of E.faecium E1162 for comparison. The whole genome was downloaded from NCBI. I aligned the two genomes using BLASTN and then the aligned sequence was plotted with Artemis. 
+
 ![Synteny2](https://user-images.githubusercontent.com/22873995/58717201-fa733f00-83ca-11e9-9135-414e3eea7a14.PNG)
 
