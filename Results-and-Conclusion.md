@@ -4,7 +4,7 @@ At first, the plot generated from my code looked like this:
 
 ![heatmap](https://user-images.githubusercontent.com/22873995/58718006-cf89ea80-83cc-11e9-8b99-3ae8bed76922.png)
 
-In that plot we can clearly see that there are some genes that are expressed at the same level in both BHI and Human Serum. There are also some genes that are highly expressed in BHI and slightly expressed in Human Serum and vice versa.\
+In that plot, we can clearly see that there are some genes that are expressed at the same level in both BHI and Human Serum. There are also some genes that are highly expressed in BHI and slightly expressed in Human Serum and vice versa.\
 We are interested in the genes that are highly expressed in Human Serum and slightly expressed in BHI. For that reason, some steps had to be done in order to get the results we wanted:
 1. The genes that Prokka couldn’t identify were removed.
 2. Low count genes were filtered out.
