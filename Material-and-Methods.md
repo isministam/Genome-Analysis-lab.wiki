@@ -43,6 +43,8 @@ The answer is simple. The two genomes (circular) were cut in different positions
 ## **Step3:**
 **Alignment with Illumina reads using BWA**
 
+> BWA is a software package for mapping low-divergent sequences against a large reference genome, such as the human genome. It consists of three algorithms: BWA-backtrack, BWA-SW, and BWA-MEM. 
+
 PacBio reads are long. Illumina reads are short. In this step, we use the short Illumina reads in order to correct the long ones. Because, although long reads make the assembly step easier, short reads can be more accurate. So the combination of short and long reads produce a more accurate assembly.
 
 Loaded modules:
@@ -140,6 +142,7 @@ MINLEN: Drop the read if it is below a specified length.\
 Trimmomatic performs the different filtering steps in the same order as specified on the command line.
 
 **Evaluation before and after trimming using FASTQC**\
+> FastQC aims to provide a simple way to do some quality control checks on raw sequence data coming from high throughput sequencing pipelines. It provides a modular set of analyses which you can use to give a quick impression of whether your data has any problems of which you should be aware before doing any further analysis.
 Before trimming our data it's important to know if we have to trim in order to not perform unnecessary steps. In our case, we knew that some of our data were untrimmed. So we did an evaluation of the data before and after they were trimmed.\
 Loaded modules:
 ```
@@ -191,9 +194,10 @@ samtools view output.bam | htseq-count -f bam --type CDS output.bam Prokka_annot
 
 ![HTSEQ](https://user-images.githubusercontent.com/22873995/58503286-b1cc4380-8188-11e9-8609-6d988ea05f0e.PNG)
 
-### **Step 10:**
+## **Step 10:**
 **Differential Expression using DESeq2**\
-In this step, we plot our count files generated in the previous step in order to see which genes are highly expressed in Serum and not in BH. The script was written in R using RStudio. Below there is a part of it, but the whole script can be found in the folder "Differential_expression",
+In this step, we plot our count files generated in the previous step in order to see which genes are highly expressed in Serum and not in BH. The script was written in R using RStudio. Below there is a part of it, but the whole script can be found in the folder "Differential_expression".
+
 ```
 ddsHTSeq<- ddsHTSeq[-(1:1436), , drop = FALSE]
 keep <- rowSums(counts(ddsHTSeq)) >= 10
@@ -206,15 +210,17 @@ mat =assay(rld)[ head(order(-res$log2FoldChange), 25),]
 mat = mat - rowMeans(mat) 
 pheatmap(mat)
 ```
-![Final](https://user-images.githubusercontent.com/22873995/58503880-c5c47500-8189-11e9-9ede-9f2ca5325335.png)
+In order to get more accurate results I did the following 3 steps:
+* The genes that Prokka couldn’t identify were removed.
+* Low count genes were filtered out.
+* The data were sorted in order to plot the most differentially expressed genes.
 
-### **Individual step:**
+## **Individual step:**
 **Synteny comparison of the genome to a close one.**\
-All strains in clade A-1 are rarely found in healthy individuals
-but they colonize the gut of hospitalized patients.
-The genome of E.faecium E1162 was used for comparison.
-The whole genome was downloaded from NCBI.
-The two genomes were then aligned using BLASTN.
-The aligned sequence was plotted with two different tools.
+> Synteny describes the distribution pattern of genes on a chromosome. This pattern of gene locations can be conserved such that genes positioned near each other on the genome in one species are likely to be found close to each other on a single chromosome in evolutionarily related species
 
+All strains in clade A-1 are rarely found in healthy individuals but they colonize the gut of hospitalized patients.
 ![Synteny1](https://user-images.githubusercontent.com/22873995/58503358-c8729a80-8188-11e9-929a-1c0a34f19b8b.PNG)
+I used the genome of E.faecium E1162 for comparison. The whole genome was downloaded from NCBI. I aligned the two genomes using BLASTN and then the aligned sequence was plotted with Artemis. 
+![Synteny2](https://user-images.githubusercontent.com/22873995/58717201-fa733f00-83ca-11e9-9135-414e3eea7a14.PNG)
+
