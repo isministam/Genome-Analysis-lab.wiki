@@ -137,12 +137,13 @@ ILLUMINACLIP: Cut adapter and other illumina-specific sequences from the read.\
 LEADING: Cut bases off the start of a read, if below a threshold quality.\
 TRAILING: Cut bases off the end of a read, if below a threshold quality.\
 SLIDINGWINDOW: Perform a sliding window trimming, cutting once the average quality within the window falls below a threshold.\
-MINLEN: Drop the read if it is below a specified length.\
+MINLEN: Drop the read if it is below a specified length.
 
 Trimmomatic performs the different filtering steps in the same order as specified on the command line.
 
-**Evaluation before and after trimming using FASTQC**\
+**Evaluation before and after trimming using FASTQC**
 > FastQC aims to provide a simple way to do some quality control checks on raw sequence data coming from high throughput sequencing pipelines. It provides a modular set of analyses which you can use to give a quick impression of whether your data has any problems of which you should be aware before doing any further analysis.
+
 Before trimming our data it's important to know if we have to trim in order to not perform unnecessary steps. In our case, we knew that some of our data were untrimmed. So we did an evaluation of the data before and after they were trimmed.\
 Loaded modules:
 ```
@@ -228,3 +229,5 @@ I used the genome of E.faecium E1162 for comparison. The whole genome was downlo
 
 ![Synteny2](https://user-images.githubusercontent.com/22873995/58717201-fa733f00-83ca-11e9-9135-414e3eea7a14.PNG)
 
+
+** _Note: All the texts that describe the functions of the tools used, were taken from the tools documentation. A list of all the tools can be found in the lab-manual._**
