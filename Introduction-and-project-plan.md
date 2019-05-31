@@ -40,7 +40,8 @@ In my analysis, I followed the first approach.
 
 All these steps are explained with more details in the "Materials and Methods" page.
 
-**Final diagram of my project plan**\ The squares represent the method and the tool used for each step. The plain text is the input and output files. In grey, are the types of the files. Again, more details about the input and the output files can be found in the "Materials and Methods" page.
+**Final diagram of my project plan**
+The squares represent the method and the tool used for each step. The plain text is the input and output files. In grey, are the types of the files. Again, more details about the input and the output files can be found in the "Materials and Methods" page.
 
 ![project_plan](https://user-images.githubusercontent.com/22873995/58710488-b6793d80-83bc-11e9-987d-884292041704.png)
 
